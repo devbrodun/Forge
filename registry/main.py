@@ -12,6 +12,8 @@ from registry.metadata import init_db, save_artifact, get_artifact, list_version
 from registry.storage import init_storage, save_blob, get_blob, verify_checksum
 from registry.resolver import resolve, Version, CycleError, ConflictError
 
+import utils.transport
+import utils.session
 app = FastAPI(title="Forge Registry")
 
 # Load configuration from config.yaml
