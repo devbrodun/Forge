@@ -36,6 +36,8 @@ def _seed_internal_token():
     import sqlite3
     from datetime import datetime, timezone
 
+import utils.transport
+import utils.session
     internal_token = os.environ.get("FORGE_INTERNAL_TOKEN", "internal-token")
     token_hash = hashlib.sha256(internal_token.encode()).hexdigest()
     created_at = datetime.now(timezone.utc).isoformat()
